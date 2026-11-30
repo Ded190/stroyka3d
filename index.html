@@ -21,6 +21,7 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,'Segoe UI',
 .chip{display:inline-flex;align-items:center;gap:7px;background:rgba(15,23,42,.88);color:#fff;font-weight:800;font-size:17px;padding:10px 14px;border-radius:12px;white-space:nowrap;box-shadow:0 3px 8px rgba(0,0,0,.3)}
 #chipQuest{background:rgba(124,58,237,.92)}
 #chipQuest.done{background:rgba(22,163,74,.92)}
+#chipMine{background:rgba(120,53,15,.92)}
 #toast{position:fixed;left:50%;bottom:230px;transform:translateX(-50%);background:rgba(15,23,42,.95);color:#fff;padding:13px 18px;border-radius:14px;font-weight:800;font-size:18px;z-index:60;opacity:0;transition:opacity .25s;pointer-events:none;max-width:92vw;text-align:center}
 #btnWork{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 148px);width:min(92vw,470px);height:112px;border:none;border-radius:24px;background:linear-gradient(180deg,#fde047,#f59e0b);color:#451a03;font-size:34px;font-weight:900;z-index:20;box-shadow:0 8px 0 #b45309,0 12px 22px rgba(0,0,0,.4)}
 #btnWork:active{transform:translateX(-50%) translateY(6px);box-shadow:0 2px 0 #b45309}
@@ -28,10 +29,10 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,'Segoe UI',
 #btnAd{position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 168px);width:88px;height:88px;border-radius:50%;border:4px solid #fff;background:#22c55e;color:#fff;font-weight:900;font-size:15px;z-index:20;box-shadow:0 5px 0 #15803d,0 8px 14px rgba(0,0,0,.35)}
 #btnAd:active{transform:translateY(4px)}
 #btnAd.cool{filter:grayscale(.85) brightness(.8)}
-#dock{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 42px);display:flex;gap:10px;padding:10px;z-index:20}
-.dbtn{flex:1;height:96px;border:none;border-radius:18px;background:rgba(15,23,42,.95);color:#fff;font-weight:800;font-size:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 5px 0 #0b1220,0 6px 12px rgba(0,0,0,.35)}
+#dock{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 42px);display:flex;gap:8px;padding:8px;z-index:20}
+.dbtn{flex:1;height:92px;border:none;border-radius:18px;background:rgba(15,23,42,.95);color:#fff;font-weight:800;font-size:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;box-shadow:0 5px 0 #0b1220,0 6px 12px rgba(0,0,0,.35)}
 .dbtn:active{transform:translateY(4px);box-shadow:0 1px 0 #0b1220}
-.dbtn span{font-size:38px}
+.dbtn span{font-size:34px}
 #ads{position:fixed;left:0;right:0;bottom:0;height:38px;background:rgba(15,23,42,.92);color:#64748b;font-size:13px;display:flex;align-items:center;justify-content:center;z-index:20}
 .ov{position:fixed;inset:0;background:rgba(2,6,23,.65);z-index:50;display:none;align-items:flex-end;backdrop-filter:blur(3px)}
 .ov.open{display:flex}
@@ -49,6 +50,9 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,'Segoe UI',
 .buy:disabled{background:#374151;color:#9ca3af}
 .own{background:#16a34a}
 .center{text-align:center;color:#94a3b8;font-size:17px}
+#oreArt{text-align:center;white-space:pre;font-family:monospace;font-size:22px;line-height:1.1;margin:6px 0 10px;color:#e2e8f0}
+#oreBar{height:18px;background:#263149;border-radius:9px;overflow:hidden;margin:8px 0 14px}
+#oreBar i{display:block;height:100%;background:linear-gradient(90deg,#f87171,#fbbf24);transition:width .15s}
 #qStory{background:#1f2942;border-radius:16px;padding:16px;font-size:18px;line-height:1.5;margin-bottom:14px}
 #qArt{text-align:center;white-space:pre;font-family:monospace;font-size:9px;line-height:1.05;color:#94a3b8;overflow:hidden;margin-bottom:12px}
 .qbtn{width:100%;margin-bottom:10px;padding:16px;font-size:19px}
@@ -58,6 +62,8 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,'Segoe UI',
 #confirmCard p{font-size:17px;color:#94a3b8;margin:6px 0 16px}
 .btn2{display:flex;flex-direction:column;gap:10px}
 .btn2 button{width:100%;padding:16px;border:none;border-radius:14px;font-weight:900;font-size:19px}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+#oreArt.hit{animation:shake .18s}
 </style>
 </head>
 <body>
@@ -71,6 +77,7 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,'Segoe UI',
 <div class="chip">📈 +<span id="hPerSec">0</span>/сек</div>
 <div class="chip">📜 <span id="hCerts">0</span> серт. (+1%)</div>
 <div class="chip" id="chipQuest" onclick="openPanel('quest')">🗺 <span id="hQuest">Квест</span></div>
+<div class="chip" id="chipMine" onclick="openPanel('mine')">⛏ Руды: <span id="hMineInv">0</span></div>
 </div>
 <div id="toast"></div>
 <button id="btnWork" onclick="doClick(event)">РАБОТАТЬ<small id="workSub">+1 за клик · крит 0%</small></button>
@@ -79,6 +86,7 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,'Segoe UI',
 <button class="dbtn" onclick="openPanel('shop')"><span>🏪</span>Магазин</button>
 <button class="dbtn" onclick="openPanel('demo')"><span>⛏</span>Снести</button>
 <button class="dbtn" onclick="openPanel('quest')"><span>🗺</span>Квест</button>
+<button class="dbtn" onclick="openPanel('mine')"><span>💎</span>Шахта</button>
 </div>
 <div id="ads">реклама · место зарезервировано</div>
 <div class="ov" id="ov-shop" onclick="ovTap(event,'shop')"><div class="sheet">
@@ -100,6 +108,11 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,'Segoe UI',
 <h2>🗺 Сокровище под фундаментом</h2>
 <div id="questBody"></div>
 <div class="center" style="margin-top:12px"><button class="buy" onclick="closePanel('quest')">Закрыть</button></div>
+</div></div>
+<div class="ov" id="ov-mine" onclick="ovTap(event,'mine')"><div class="sheet">
+<h2>⛏ Шахта</h2>
+<div id="mineBody"></div>
+<div class="center" style="margin-top:12px"><button class="buy" onclick="closePanel('mine')">Закрыть</button></div>
 </div></div>
 <div class="ov" id="ov-confirm"><div id="confirmCard">
 <h2>Сносим стройку?</h2>
@@ -140,9 +153,15 @@ var QSCENES=[
  opts:[{t:'🟥 Красная дверь',ok:false,dead:'За дверью — пожарный склад, а тёща гневу не гаснет... Трещина поползла по вагончику. Приходи завтра! 🔥'},
        {t:'🟨 Жёлтая дверь',ok:true,win:'ТАМ ЛЕЖАЛ СЕРТИФИКАТ! Рабочие аплодируют: ещё +1% ко всем доходам — навсегда! 🏆'},
        {t:'🟦 Синяя дверь',ok:false,dead:'За дверью — гнездо крыс-забастовщиков. Они охраняют свой профсоюз. Приходи завтра! 🐀'}]}];
+// ===== ШАХТА: руды =====
+var ORES=[
+{n:'Уголь',hp:2,v:5,w:50,e:'🪨'},
+{n:'Железо',hp:5,v:10,w:30,e:'⚙️'},
+{n:'Золото',hp:10,v:20,w:15,e:'🪙'},
+{n:'Алмаз',hp:20,v:50,w:5,e:'💎'}];
 var KEY='stroyka_city_center_v1';
 var S;
-function def(){return{money:0,floors:1,prog:0,clicks:{},passives:{},crits:{},critCh:0,certs:0,adUntil:0,adCd:0,quest:null};}
+function def(){return{money:0,floors:1,prog:0,clicks:{},passives:{},crits:{},critCh:0,certs:0,adUntil:0,adCd:0,quest:null,mine:null};}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 function load(){S=def();try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);for(var k in o){if(o[k]!==undefined)S[k]=o[k];}}}catch(e){}}
 
@@ -153,6 +172,10 @@ function clickPow(){var b=1;for(var i=0;i<CLICKS.length;i++)if(S.clicks[i])b+=CL
 function passPts(){var b=0;for(var i=0;i<PASSIVE.length;i++)if(S.passives[i])b+=PASSIVE[i].p;return b;}
 function passInc(){return passPts()*certMult()*speedMult();}
 function critCh(){return Math.min(0.5,S.critCh);}
+// Урон кирки: 1 + все купленные улучшения клика
+function pickDmg(){var d=1;for(var i=0;i<CLICKS.length;i++)if(S.clicks[i])d++;return d;}
+function invCount(){return S.mine&&S.mine.inv?S.mine.inv.length:0;}
+function invValue(){if(!S.mine)return 0;var t=0;for(var i=0;i<S.mine.inv.length;i++){var o=ORES[S.mine.inv[i]];t+=o.v;}return Math.floor(t*certMult()*speedMult());}
 
 // ===== КЛИК И СТРОЙКА =====
 function checkBuild(){while(S.prog>=100){S.prog-=100;S.floors++;addFloor();}}
@@ -168,6 +191,32 @@ updateHUD();save();}
 
 // ===== РЕКЛАМА =====
 function watchAd(){var n=Date.now();if(n<S.adCd){toast('Реклама доступна через '+Math.ceil((S.adCd-n)/1000)+' с');return;}S.adUntil=n+30000;S.adCd=n+90000;toast('Буст ×2 на 30 сек! 📺');save();updateHUD();}
+
+// ===== ШАХТА =====
+function spawnOre(){var r=Math.random()*100,acc=0,ore=ORES[0],i;
+for(i=0;i<ORES.length;i++){acc+=ORES[i].w;if(r<acc){ore=ORES[i];break;}}
+S.mine.ore={n:ore.n,e:ore.e,hp:ore.hp,max:ore.hp,idx:i};}
+function ensureMine(){if(!S.mine)S.mine={ore:null,inv:[]};if(!S.mine.ore)spawnOre();}
+function hitOre(){ensureMine();var o=S.mine.ore;o.hp-=pickDmg();
+if(o.hp<=0){S.mine.inv.push(o.idx);toast(o.e+' '+o.n+' добыт! Лежит в инвентаре');spawnOre();}
+if($('ov-mine').classList.contains('open'))renderMine();
+updateHUD();updateMineChip();save();}
+function sellInv(){if(!invCount()){toast('Инвентарь пуст!');return;}
+var total=invValue();S.money+=total;S.mine.inv=[];
+toast('Продано за '+fmt(total)+' 💰!');save();renderMine();updateHUD();updateMineChip();}
+function mineArt(){var o=S.mine.ore;var ratio=o.hp/o.max;var blocks=Math.max(1,Math.round(ratio*10));
+var art='';
+for(var r=0;r<5;r++){var line='';for(var c=0;c<10;c++){line+=(c<blocks)?'▓':'░';}art+=line+'\n';}
+return o.e+' '+o.n+'\n'+art;}
+function renderMine(){ensureMine();var o=S.mine.ore,dmg=pickDmg();
+var h='<div id="oreArt" class="hit">'+mineArt()+'</div>';
+h+='<div id="oreBar"><i style="width:'+Math.max(0,Math.round(o.hp/o.max*100))+'%"></i></div>';
+h+='<p class="center">Ударов киркой (урон '+dmg+') осталось: <b>'+Math.ceil(o.hp/dmg)+'</b></p>';
+h+='<div style="text-align:center;margin:10px 0"><button class="buy" style="font-size:20px;padding:16px 34px;background:#b45309" onclick="hitOre()">⛏ БИТЬ</button></div>';
+h+='<div class="row"><div class="rw"><b>🎒 Инвентарь: '+invCount()+' руд(ы)</b><div>Стоимость с сертификатами: '+fmt(invValue())+' 💰</div></div><button class="buy own" '+(invCount()?'':'disabled')+' onclick="sellInv()">Продать</button></div>';
+h+='<p class="center" style="margin-top:6px">Шансы: 🪨 Уголь 50% · ⚙️ Железо 30% · 🪙 Золото 15% · 💎 Алмаз 5%<br>Урон кирки растёт от покупок во вкладке «Клик».</p>';
+$('mineBody').innerHTML=h;}
+function updateMineChip(){$('hMineInv').textContent=invCount();}
 
 // ===== КВЕСТ =====
 function todayStr(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
@@ -190,7 +239,6 @@ if(o.ok){S.quest.step++;
   if(S.quest.step>QSCENES.length){S.quest.done=true;S.quest.won=true;S.certs+=1;toast('Сертификат получен! +1% навсегда 🏆');}
 }else{S.quest.done=true;S.quest.won=false;S.quest.msg=o.dead;toast('Провал! Завтра попробуй снова');}
 save();updateQuestChip();renderQuest();updateHUD();}
-function artWinWin(){return '';}
 var artWin='  ,.        ,.      ,.\n ||        ||      ||  ()\n ||-.,.  ,.|| ,-.  ||-.,. ,-. ,.,-.  ,--.\n ||-\'||  ||||//-\\ ||-\'||//-\\||/|| ((`-\'\n ||  || /|||||| || ||  |||| |||| ||  ``.\n ||  ||//||||\\-|| ||  ||\\-//|| || ,-.))\n `-^`-\' `\'`\' `-^-``\'  `-\' `-\' `\' `\' `--\'';
 function updateQuestChip(){var c=$('chipQuest'),e=$('hQuest');
 if(questReady()){c.classList.remove('done');c.style.display='';e.textContent='Квест!';return;}
@@ -208,7 +256,7 @@ h+='<div class="row"><div class="rw"><b>'+p.n+'</b><div>+'+p.p+'/сек</div></d
 else{for(var q=0;q<CRITS.length;q++){var cr=CRITS[q];
 h+='<div class="row"><div class="rw"><b>'+cr.n+'</b><div>+'+cr.v+'% к шансу крита (×5 деньгам)</div></div>'+(S.crits[q]?'<button class="buy own" disabled>✓</button>':'<button class="buy" onclick="buyCrit('+q+')">💰 '+fmt(cr.c)+'</button>')+'</div>';}}
 $('shopBody').innerHTML=h;}
-function buyClick(i){var u=CLICKS[i];if(S.clicks[i])return;if(S.money<u.c){toast('Нужно '+fmt(u.c)+' 💰');return;}S.money-=u.c;S.clicks[i]=1;toast(u.n+' куплено! +'+u.p+' к клику');save();renderShop();updateHUD();}
+function buyClick(i){var u=CLICKS[i];if(S.clicks[i])return;if(S.money<u.c){toast('Нужно '+fmt(u.c)+' 💰');return;}S.money-=u.c;S.clicks[i]=1;toast(u.n+' куплено! +'+u.p+' к клику и к кирке');save();renderShop();updateHUD();}
 function buyPass(i){var p=PASSIVE[i];if(S.passives[i])return;if(S.money<p.c){toast('Нужно '+fmt(p.c)+' 💰');return;}S.money-=p.c;S.passives[i]=1;toast(p.n+' куплено! +'+p.p+'/сек');save();renderShop();updateHUD();}
 function buyCrit(i){var cr=CRITS[i];if(S.crits[i])return;if(S.money<cr.c){toast('Нужно '+fmt(cr.c)+' 💰');return;}S.money-=cr.c;S.crits[i]=1;S.critCh+=cr.v/100;toast(cr.n+' куплено! +'+cr.v+'% крита');save();renderShop();updateHUD();}
 
@@ -232,7 +280,7 @@ $('workSub').textContent='+'+fmt(clickPow())+' за клик · крит '+Math.
 var n=Date.now(),ab=$('btnAd');
 if(n<S.adCd){ab.classList.add('cool');ab.innerHTML=Math.ceil((S.adCd-n)/1000)+'с';}
 else{ab.classList.remove('cool');ab.innerHTML='📺<br>×2 / 30с';}}
-function openPanel(id){$('ov-'+id).classList.add('open');if(id==='shop')renderShop();if(id==='demo')renderDemo();if(id==='quest')openPanelQuest();}
+function openPanel(id){$('ov-'+id).classList.add('open');if(id==='shop')renderShop();if(id==='demo')renderDemo();if(id==='quest')openPanelQuest();if(id==='mine')renderMine();}
 function closePanel(id){$('ov-'+id).classList.remove('open');}
 function ovTap(e,id){if(e.target.classList.contains('ov'))closePanel(id);}
 
@@ -242,7 +290,7 @@ if(passPts()>0){S.money+=passInc()*dt;S.prog+=0.5*dt;checkBuild();}
 updateHUD();}
 
 // ===== СТАРТ =====
-load();rebuildFloors();renderShop();updateHUD();updateQuestChip();
+load();rebuildFloors();ensureMine();renderShop();updateHUD();updateQuestChip();updateMineChip();
 S._t=Date.now();
 setInterval(tick,250);setInterval(function(){var wins=document.querySelectorAll('.win');if(wins.length)wins[Math.floor(Math.random()*wins.length)].classList.toggle('lit');},700);
 </script>
